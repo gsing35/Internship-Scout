@@ -16,8 +16,8 @@ Edit every `<...>` placeholder in this section and in "Fixed facts" below. The r
 - Available from: `<date>`; GPA: `<x.xx>`
 - Work authorization / clearance: `<e.g. US citizen, no sponsorship needed; willing to get a clearance>`
 - Other experience worth matching (optional): `<e.g. a year of retail, so "retail experience preferred" counts as met>`
-- Strongest stack: `<e.g. Java, Spring Boot, PostgreSQL, JUnit, AWS, Docker>`; also: `<secondary languages/frameworks>`
-- Projects to cite in prep notes: `<Project A>`, `<Project B>`, `<TA/job experience>`
+- Strongest stack: `<e.g. Python, Java, PostgreSQL, JavaScript, AWS>`; also: `<secondary languages/frameworks>`
+- Projects to cite in prep notes: `<Project A>`, `<Project B>`, `<job experience>`
 - School's LinkedIn school ID (for alumni search): `<id>` (find it in the URL of a LinkedIn people search filtered by your school)
 - Outreach intro line: `I'm a <school abbreviation> CS student`
 
@@ -30,7 +30,6 @@ Edit every `<...>` placeholder in this section and in "Fixed facts" below. The r
 - Candidate: see "Your profile" above.
 - Location is not a preference: any on-site or hybrid US location is fine, California included. Only remote and non-US postings are skipped.
 - Skip any posting with 200 or more applicants on LinkedIn.
-- Skip these companies: Palantir, TikTok, ByteDance, Amway, and staffing/aggregator reposts (Jobright, Dice, Lensa, Actalent, Insight Global, TEKsystems, Robert Half, Revature, Futurepillar and similar).
 - LinkedIn rate limit: pace LinkedIn requests (about 2.5 seconds apart), batch lookups, and never hammer search pages. Prefer the guest endpoints below over the logged-in UI.
 
 ## 0. Setup checks (silent unless something is missing)
@@ -61,6 +60,7 @@ Filters every time: internship, Summer 2027, US, on-site or hybrid only. NO remo
 - Simplify does not track many defense/government contractors, so 2b is still required.
 
 ### 2b. Company watchlist (sites Simplify misses)
+Edit this list to the companies you care most about.
 Check each careers site for new Summer 2027 software internships:
 - MITRE: careers.mitre.org
 - HII / Newport News: careers.huntingtoningalls.com and jobs.hii-tsd.com
@@ -78,8 +78,8 @@ Check each careers site for new Summer 2027 software internships:
 - Walmart: careers.walmart.com - Summer 2027 SWE and QA internships; check every run and log them when they open.
 Don't add companies Simplify already covers. Lockheed Martin and BAE are not on the watchlist.
 
-### 2b-space. Space and defense software watchlist (check every run)
-Edit this list to the companies you care most about. This example targets space and defense software; check these careers pages directly every run, even when Simplify also covers the company, because Simplify misses some of their requisitions. On each site, search for "intern" and keep Summer 2027 software, flight software, ground systems, satellite/mission software, simulation and SDET/QA roles.
+### 2b-focus. Sector you want to work in (check every run)
+Edit this list to the companies you care most about. This example targets defense software; check these careers pages directly every run, even when Simplify also covers the company, because Simplify misses some of their requisitions. On each site, search for "intern" and keep Summer 2027 software, flight software, ground systems, satellite/mission software, simulation and SDET/QA roles.
 - CACI: careers.caci.com
 - MTSI: careers.mtsi-va.com
 - Redwire: careers.rdw.com
@@ -102,7 +102,7 @@ If a listed URL has moved, find the current careers page with WebSearch and use 
 
 ### 2c. LinkedIn (freshest postings)
 Use the guest search endpoint from a linkedin.com tab: `https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?keywords=<kw>&location=<loc>&f_TPR=r86400&f_JT=I&f_WT=1%2C3`. Parse cards with regex (DOMParser does not work there): job ID from `data-entity-urn="urn:li:jobPosting:<id>"`, title from `<h3>`, company from `<h4>`, location from `job-search-card__location`.
-- Search nationwide (`location=United States`). Keywords: "software engineer intern", "software developer intern", "java intern".
+- Search nationwide (`location=United States`). Keywords: "software engineer intern", "software developer intern", `whatever else you want`.
 - If the pool is still short of N after vetting, widen to the past week (`f_TPR=r604800`).
 
 ### 2d. Handshake
@@ -134,7 +134,7 @@ Round to the nearest 0.5. Rank the whole vetted pool by score, breaking ties tow
 
 ## 5. Tailor the resume (only when it helps)
 Tailor only when the posting emphasizes something the base resume puts low (e.g. TypeScript/React for a web role, JUnit/testing for SDET, Python for a data role, C/systems for an embedded role). Otherwise use the base resume.
-Allowed: reorder the Skills lists, reorder bullets within a project, reorder the two projects. Not allowed: adding skills, experience, tools, or numbers the user has not stated; rewording claims.
+Allowed: reorder the Skills lists, reorder bullets within a project, reorder the projects. Not allowed: adding skills, experience, tools, or numbers the user has not stated; rewording claims.
 Steps: copy the .tex, edit, compile with `pdflatex -interaction=nonstopmode`, confirm `pdfinfo` says 1 page, render a preview with pdftoppm and look at it. Name it `<First_Last>_Resume_<Company>.pdf` (add a short role word if the same company appears twice). Send all tailored PDFs with SendUserFile (display: attach) in one call.
 
 ## 6. Write to the tracker
