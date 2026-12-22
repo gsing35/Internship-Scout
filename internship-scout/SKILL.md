@@ -28,8 +28,9 @@ Edit every `<...>` placeholder in this section and in "Fixed facts" below. The r
 - Cold Outreach Tracker: id `<COLD_OUTREACH_SHEET_ID>`, tab `Sheet1`, headers in row 1. Columns A-F mirror Outreach Messages A-F (A Company, B Name, C Role, D Link, E Most recent activity, F Message). Every contact goes in both sheets.
 - Resume source: `<path or project doc holding your resume .tex>` (LaTeX, e.g. the Jake Gutierrez template, one page).
 - Candidate: see "Your profile" above.
-- Location is not a preference: any on-site or hybrid US location is fine, California included. Only remote and non-US postings are skipped.
+- Location is not a preference: any on-site or hybrid US location is fine. Only remote and non-US postings are skipped.
 - Skip any posting with 200 or more applicants on LinkedIn.
+- Skip staffing/aggregator reposts (Jobright, Dice, Lensa, Actalent, Insight Global, TEKsystems, Robert Half, Revature and similar).
 - LinkedIn rate limit: pace LinkedIn requests (about 2.5 seconds apart), batch lookups, and never hammer search pages. Prefer the guest endpoints below over the logged-in UI.
 
 ## 0. Setup checks (silent unless something is missing)
@@ -48,7 +49,7 @@ For every row with status `In Progress`, check its posting is still accepting ap
 If a posting is closed, suspended or past its deadline, prepend `POSTING CLOSED (<date checked>) - tag Remove if you didn't apply. | ` to that row's Notes. Do not change its status and do not delete it. List closed ones in the report.
 
 ## 2. Gather one candidate pool from every source
-Collect candidates from ALL four sources before vetting anything. No source gets first claim on the slots; ranking happens in step 4.
+Collect candidates from every source below before vetting anything. No source gets first claim on the slots; ranking happens in step 4.
 
 Filters every time: internship, Summer 2027, US, on-site or hybrid only. NO remote. Software roles only.
 
@@ -76,10 +77,10 @@ Check each careers site for new Summer 2027 software internships:
 - RouteOne: LinkedIn company jobs
 - Liebherr: careers.liebherr.com
 - Walmart: careers.walmart.com - Summer 2027 SWE and QA internships; check every run and log them when they open.
-Don't add companies Simplify already covers. Lockheed Martin and BAE are not on the watchlist.
+Don't add companies Simplify already covers.
 
 ### 2b-focus. Sector you want to work in (check every run)
-Edit this list to the companies you care most about. This example targets defense software; check these careers pages directly every run, even when Simplify also covers the company, because Simplify misses some of their requisitions. On each site, search for "intern" and keep Summer 2027 software, flight software, ground systems, satellite/mission software, simulation and SDET/QA roles.
+Edit this list to the companies you care most about. This example targets space and defense software; check these careers pages directly every run, even when Simplify also covers the company, because Simplify misses some of their requisitions. On each site, search for "intern" and keep Summer 2027 software, flight software, ground systems, satellite/mission software, simulation and SDET/QA roles.
 - CACI: careers.caci.com
 - MTSI: careers.mtsi-va.com
 - Redwire: careers.rdw.com
@@ -98,11 +99,11 @@ Edit this list to the companies you care most about. This example targets defens
 - Northrop Grumman (Space Systems): careers.northropgrumman.com
 - General Dynamics Mission Systems (space and ground systems): gdmissionsystems.com/careers
 - Blue Origin, Rocket Lab, Firefly Aerospace, York Space Systems, True Anomaly, Slingshot Aerospace, Millennium Space Systems, Intuitive Machines, Axiom Space, Voyager Technologies, Vantor (formerly Maxar): each company's careers page
-If a listed URL has moved, find the current careers page with WebSearch and use that. Skip postings that need an active clearance to start, as everywhere else. In the tracker note, add `[space]` after the source tag (e.g. `[via CACI site, space]`), and list space finds on their own line in the report, including any vetted ones that didn't make the top N.
+If a listed URL has moved, find the current careers page with WebSearch and use that. Skip postings that need an active clearance to start, as everywhere else. In the tracker note, add `[focus]` after the source tag (e.g. `[via CACI site, focus]`), and list focus finds on their own line in the report, including any vetted ones that didn't make the top N.
 
 ### 2c. LinkedIn (freshest postings)
 Use the guest search endpoint from a linkedin.com tab: `https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?keywords=<kw>&location=<loc>&f_TPR=r86400&f_JT=I&f_WT=1%2C3`. Parse cards with regex (DOMParser does not work there): job ID from `data-entity-urn="urn:li:jobPosting:<id>"`, title from `<h3>`, company from `<h4>`, location from `job-search-card__location`.
-- Search nationwide (`location=United States`). Keywords: "software engineer intern", "software developer intern", `whatever else you want`.
+- Search nationwide (`location=United States`). Keywords: "software engineer intern", "software developer intern", and `<your own keywords, e.g. "java intern">`.
 - If the pool is still short of N after vetting, widen to the past week (`f_TPR=r604800`).
 
 ### 2d. Handshake
@@ -125,12 +126,12 @@ Skip it if any of these hold:
 If the description will not load, keep it only if the title is clearly SWE, and write "requirements not checked" in the note.
 
 ## 4. Score (out of 10) and pick the top N
-- Tech match, 0-4: Java/Spring/backend/SQL central = 4; any OOP language or general SWE = 3; mainly JS/TS/React web = 2.5; mainly Python/data or C/C++/embedded = 2; stack the user has not used = 1.
+- Tech match, 0-4: the user's strongest stack (from "Your profile") is central = 4; any OOP language or general SWE = 3; mainly the user's secondary stack = 2.5; adjacent tech the user hasn't used much = 2; stack the user has not used = 1.
 - Role fit, 0-2: SWE/backend/full-stack = 2; SDET/DevOps/data engineering = 1.5; cyber/systems/IT = 1.
 - Requirements, 0-2: meets all required and preferred = 2; misses a preferred item (e.g. 3.5 GPA preferred), term not stated, or requirements unclear = 1.
 - Location, 0-1: any on-site or hybrid US location = 1 (location is not a preference).
 - Competition, 0-1: posted within 24h or fewer than 50 applicants = 1; fewer than 100 = 0.5; otherwise 0. Early (not on LinkedIn yet) = 0.5 unless posted within 24h. Reposts get no freshness credit; use the applicant count.
-Round to the nearest 0.5. Rank the whole vetted pool by score, breaking ties toward space/defense software companies (2b-space), then freshness, and log the top N regardless of which source each came from.
+Round to the nearest 0.5. Rank the whole vetted pool by score, breaking ties toward companies in 2b-focus, then freshness, and log the top N regardless of which source each came from.
 
 ## 5. Tailor the resume (only when it helps)
 Tailor only when the posting emphasizes something the base resume puts low (e.g. TypeScript/React for a web role, JUnit/testing for SDET, Python for a data role, C/systems for an embedded role). Otherwise use the base resume.
